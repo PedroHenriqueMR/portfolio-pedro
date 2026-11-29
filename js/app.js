@@ -624,7 +624,14 @@ function carregarTecnologias() {
                 imagem: "https://icons.iconarchive.com/icons/simpleicons-team/simple/128/openai-icon.png",
                 nome: "OpenAI"
             }
-        ]
+        ],
+
+        "Excel": [
+            { 
+                imagem: "https://icons.iconarchive.com/icons/simpleicons-team/simple/128/microsoft-excel-icon.png",
+                nome: "Microsoft Excel" }
+            ]
+
     };
 
     secao.innerHTML = `

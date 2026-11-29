@@ -80,7 +80,8 @@ const dadosPortfolio = {
         { nome: "SQL", nivel: "Em aprendizado", status: "Em desenvolvimento" },
         { nome: "Git e GitHub", nivel: "Conhecimentos em desenvolvimento", status: "Em desenvolvimento" },
         { nome: "APIs", nivel: "Conhecimentos em desenvolvimento", status: "Em desenvolvimento" },
-        { nome: "Inteligência Artificial", nivel: "Utilização de ferramentas de IA", status: "Em desenvolvimento" }
+        { nome: "Inteligência Artificial", nivel: "Utilização de ferramentas de IA", status: "Em desenvolvimento" },
+        { nome: "Excel", nivel: "Intermediário", status: "Conhecimento aplicado" }
     ],
 
     competencias: [
