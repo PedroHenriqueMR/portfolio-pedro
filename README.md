@@ -1,47 +1,60 @@
-# 💻 Portfólio — Pedro Henrique
+# 👨‍💻 Pedro Henrique Martins Ribeiro
+
+### Estudante de Sistemas de Informação | Em transição para Tecnologia da Informação
 
 Bem-vindo ao meu portfólio profissional!
 
-Sou Pedro Henrique, estudante de **Sistemas de Informação** na Faculdade UNA e profissional em transição de carreira para a área de Tecnologia da Informação.
+Sou formado em Tecnologia em Logística, tenho experiência na área de Suprimentos e atualmente estou direcionando minha carreira para a Tecnologia da Informação, cursando Sistemas de Informação.
 
-Este projeto foi desenvolvido para apresentar minha trajetória profissional, formação acadêmica, conhecimentos técnicos e projetos pessoais.
-
-🌐 **Acesse meu portfólio:**  
-[https://pedrohenriquemr.github.io/portfolio-pedro/](https://pedrohenriquemr.github.io/portfolio-pedro/)
+Estou desenvolvendo meus conhecimentos em programação, análise de dados e ferramentas tecnológicas, com foco em aprendizado contínuo e aplicação prática.
 
 ---
 
-## 🚀 Funcionalidades
+## 🌐 Portfólio
 
-- Apresentação profissional e informações pessoais.
-- Seção sobre mim e minha trajetória.
-- Exibição de projetos com imagens e links para demonstração e código-fonte.
-- Apresentação da formação acadêmica e experiências profissionais.
-- Seção de tecnologias e conhecimentos em desenvolvimento.
+**[Acesse meu portfólio profissional](https://pedrohenriquemr.github.io/portfolio-pedro/)**
+
+---
+
+## 🚀 Sobre o projeto
+
+Este repositório contém o código-fonte do meu portfólio profissional, desenvolvido para apresentar minha trajetória, formação, conhecimentos e projetos na área de tecnologia.
+
+O projeto foi construído com apoio de Inteligência Artificial, utilizada como ferramenta auxiliar no planejamento, desenvolvimento, revisão de código, resolução de problemas e implementação de melhorias.
+
+### Funcionalidades
+
+- Navegação entre seções sem recarregar a página.
 - Alternância entre português e inglês.
-- Alternância entre tema claro e escuro.
-- Acesso ao currículo profissional em PDF.
-- Geração automatizada do currículo PDF por meio do GitHub Actions.
+- Tema claro e escuro.
+- Layout responsivo.
+- Exibição dinâmica de projetos, formação e tecnologias.
+- Página de currículo profissional.
+- Geração automatizada do currículo em PDF.
+- Integração com GitHub Pages.
+
+---
 
 ## 🛠️ Tecnologias utilizadas
 
-| Tecnologia | Aplicação |
-|---|---|
-| HTML5 | Estrutura das páginas |
-| CSS3 | Estilização e layout |
-| JavaScript | Funcionalidades e conteúdo dinâmico |
-| Git | Controle de versão |
-| GitHub | Hospedagem do código |
-| GitHub Pages | Publicação do portfólio |
-| GitHub Actions | Automação da geração do currículo PDF |
+- **HTML5:** estrutura das páginas.
+- **CSS3:** estilização e responsividade.
+- **JavaScript:** funcionalidades e interatividade.
+- **Python:** estudos e desenvolvimento de lógica de programação.
+- **Git e GitHub:** versionamento e armazenamento do código.
+- **GitHub Pages:** publicação do portfólio.
+- **GitHub Actions e Playwright:** automação da geração do currículo PDF.
+
+---
 
 ## 📂 Estrutura do projeto
 
 ```text
 portfolio-pedro/
 │
-├── index.html
-├── curriculo.html
+├── .github/
+│   └── workflows/
+│       └── gerar-curriculo.yml
 │
 ├── assets/
 │   └── painel-b3.png
@@ -49,17 +62,28 @@ portfolio-pedro/
 ├── css/
 │   └── style.css
 │
+├── documentos/
+│   └── Pedro_Henrique_Martins_Ribeiro_CV.pdf
+│
+├── documentacao-ia/
+│   ├── README.md
+│   ├── 01-planejamento.md
+│   ├── 02-estrutura-html.md
+│   ├── 03-estilizacao-css.md
+│   ├── 04-funcionalidades-javascript.md
+│   ├── 05-curriculo-automatico.md
+│   ├── 06-publicacao-github.md
+│   └── 07-testes-e-melhorias.md
+│
 ├── js/
 │   ├── dados.js
 │   └── app.js
 │
-├── documentos/
-│   └── Pedro_Henrique_Martins_Ribeiro_CV.pdf
-│
-└── .github/
-    └── workflows/
-        └── gerar-curriculo.yml
+├── curriculo.html
+└── index.html
 ```
+
+---
 
 ## ⚙️ Executando localmente
 
@@ -79,8 +103,42 @@ cd portfolio-pedro
 
 3. Abra o arquivo `index.html` no navegador ou utilize a extensão Live Server no Visual Studio Code.
 
-## 📌 Atualizações do portfólio
+---
 
-As informações pessoais, formação, experiências, tecnologias e projetos são organizadas no arquivo:
+## 📄 Currículo
 
-```text
+O projeto possui uma página específica para apresentação do currículo profissional, com geração automatizada em PDF utilizando GitHub Actions e Playwright.
+
+**[Acessar currículo em PDF](documentos/Pedro_Henrique_Martins_Ribeiro_CV.pdf)**
+
+---
+
+## 🤖 Desenvolvimento com Inteligência Artificial
+
+A Inteligência Artificial foi utilizada como ferramenta de apoio durante o desenvolvimento do projeto.
+
+O processo foi dividido em etapas, incluindo planejamento, estruturação, programação, testes, correções e publicação.
+
+📚 **[Acessar a documentação do desenvolvimento com IA](documentacao-ia/README.md)**
+
+---
+
+## 🎯 Objetivo profissional
+
+Meu objetivo é ingressar na área de Tecnologia da Informação, aplicar meus conhecimentos em projetos práticos e continuar evoluindo profissionalmente.
+
+Acredito no aprendizado contínuo e na utilização da tecnologia para desenvolver soluções que gerem valor.
+
+---
+
+## 📫 Contato
+
+- **GitHub:** [PedroHenriqueMR](https://github.com/PedroHenriqueMR)
+- **LinkedIn:** [Pedro Henrique](https://linkedin.com/in/pedro-henrique-4898861b0/)
+- **Portfólio:** [Acessar site](https://pedrohenriquemr.github.io/portfolio-pedro/)
+
+---
+
+<p align="center">
+  Desenvolvido por <strong>Pedro Henrique Martins Ribeiro</strong> 🚀
+</p>
