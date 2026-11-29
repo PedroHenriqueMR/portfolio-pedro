@@ -1,0 +1,74 @@
+
+name: Gerar currículo PDF
+
+on:
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - "documentos/*.pdf"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  gerar-pdf:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Baixar arquivos do repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Instalar Playwright
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+
+      - name: Gerar currículo PDF
+        run: |
+          node <<'NODE'
+          const { chromium } = require('playwright');
+          const { pathToFileURL } = require('url');
+          const path = require('path');
+
+          (async () => {
+            const browser = await chromium.launch({ headless: true });
+            const page = await browser.newPage();
+
+            const arquivo = path.resolve('curriculo.html');
+
+            await page.goto(pathToFileURL(arquivo).href, {
+              waitUntil: 'networkidle'
+            });
+
+            await page.evaluate(() => document.fonts.ready);
+
+            await page.pdf({
+              path: 'documentos/Pedro_Henrique_Martins_Ribeiro_CV.pdf',
+              printBackground: true,
+              preferCSSPageSize: true,
+              displayHeaderFooter: false
+            });
+
+            await browser.close();
+          })();
+          NODE
+
+      - name: Salvar PDF atualizado no GitHub
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add documentos/Pedro_Henrique_Martins_Ribeiro_CV.pdf
+
+          if ! git diff --cached --quiet; then
+            git commit -m "Atualiza currículo PDF automaticamente"
+            git push
+          else
+            echo "O currículo PDF não teve alterações."
+          fi
