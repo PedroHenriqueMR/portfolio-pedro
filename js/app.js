@@ -113,9 +113,14 @@ const traducoes = {
     }
 };
 
-// Tradução de informações cadastradas no dados.js
+// ======================================
+// TRADUÇÃO DOS DADOS
+// ======================================
+
 const dicionarioDados = {
     "Belo Horizonte": "Belo Horizonte",
+    "Português": "Portuguese",
+    "Inglês": "English",
     "Nativo": "Native",
     "Intermediário": "Intermediate",
     "Básico": "Basic",
@@ -123,6 +128,8 @@ const dicionarioDados = {
     "Em desenvolvimento": "In development",
     "Conhecimentos em desenvolvimento": "Developing knowledge",
     "Utilização de ferramentas de IA": "Use of AI tools",
+    "Git e GitHub": "Git and GitHub",
+    "Inteligência Artificial": "Artificial Intelligence",
     "Dashboard Financeiro": "Financial Dashboard",
     "Publicado": "Published",
     "Concluído": "Completed",
@@ -474,7 +481,7 @@ function carregarProjetos() {
 
                         <p>${traduzirDado(projeto.descricao)}</p>
 
-                        <span class="status-projeto">
+                        <span class="status-projeto ${projeto.status === "Publicado" ? "publicado" : ""}">
                             ${traduzirDado(projeto.status)}
                         </span>
 
@@ -539,29 +546,34 @@ function carregarFormacao() {
 
         <div class="lista-formacao">
 
-            ${dadosPortfolio.formacao.map(curso => `
-                <article class="info-card">
+            ${dadosPortfolio.formacao.map(curso => {
+                const status = obterStatusCurso(curso);
+                const concluido = status === texto("concluido");
 
-                    <h2>${traduzirDado(curso.curso)}</h2>
+                return `
+                    <article class="info-card">
 
-                    <p>${traduzirDado(curso.instituicao)}</p>
+                        <h2>${traduzirDado(curso.curso)}</h2>
 
-                    ${curso.modalidade
-                        ? `<p>${texto("modalidade")}: ${traduzirDado(curso.modalidade)}</p>`
-                        : ""
-                    }
+                        <p>${traduzirDado(curso.instituicao)}</p>
 
-                    <p>
-                        ${formatarData(curso.inicio)} -
-                        ${formatarData(curso.conclusao)}
-                    </p>
+                        ${curso.modalidade
+                            ? `<p>${texto("modalidade")}: ${traduzirDado(curso.modalidade)}</p>`
+                            : ""
+                        }
 
-                    <span class="status-curso">
-                        ${obterStatusCurso(curso)}
-                    </span>
+                        <p>
+                            ${formatarData(curso.inicio)} -
+                            ${formatarData(curso.conclusao)}
+                        </p>
 
-                </article>
-            `).join("")}
+                        <span class="status-curso ${concluido ? "concluido" : ""}">
+                            ${status}
+                        </span>
+
+                    </article>
+                `;
+            }).join("")}
 
         </div>
     `;
@@ -573,6 +585,47 @@ function carregarFormacao() {
 
 function carregarTecnologias() {
     const secao = document.getElementById("tecnologias");
+
+    const logos = {
+        "Python": [
+            {
+                imagem: "https://cdn.simpleicons.org/python/3776AB",
+                nome: "Python"
+            }
+        ],
+
+        "SQL": [
+            {
+                imagem: "https://cdn.simpleicons.org/postgresql/4169E1",
+                nome: "PostgreSQL"
+            }
+        ],
+
+        "Git e GitHub": [
+            {
+                imagem: "https://cdn.simpleicons.org/git/F05032",
+                nome: "Git"
+            },
+            {
+                imagem: "https://cdn.simpleicons.org/github/FFFFFF",
+                nome: "GitHub"
+            }
+        ],
+
+        "APIs": [
+            {
+                imagem: "https://cdn.simpleicons.org/fastapi/009688",
+                nome: "FastAPI"
+            }
+        ],
+
+        "Inteligência Artificial": [
+            {
+                imagem: "https://icons.iconarchive.com/icons/simpleicons-team/simple/128/openai-icon.png",
+                nome: "OpenAI"
+            }
+        ]
+    };
 
     secao.innerHTML = `
         <h1>${texto("tecnologias")}</h1>
@@ -586,7 +639,18 @@ function carregarTecnologias() {
             ${dadosPortfolio.tecnologias.map(tecnologia => `
                 <article class="info-card tecnologia-card">
 
-                    <h2>${tecnologia.nome}</h2>
+                    <div class="tecnologia-logos">
+                        ${(logos[tecnologia.nome] || []).map(logo => `
+                            <img
+                                src="${logo.imagem}"
+                                alt="Logo ${logo.nome}"
+                                class="tecnologia-logo"
+                                loading="lazy"
+                            >
+                        `).join("")}
+                    </div>
+
+                    <h2>${traduzirDado(tecnologia.nome)}</h2>
 
                     <p>${traduzirDado(tecnologia.nivel)}</p>
 
@@ -670,7 +734,6 @@ function carregarRodape() {
 // ======================================
 
 function atualizarIdioma() {
-
     const textos = traducoes[idiomaAtual];
 
     linksMenu.forEach((link, indice) => {
@@ -693,11 +756,9 @@ function atualizarIdioma() {
 }
 
 botaoIdioma.addEventListener("click", () => {
-
     idiomaAtual = idiomaAtual === "pt" ? "en" : "pt";
 
     atualizarIdioma();
-
 });
 
 // ======================================
@@ -705,7 +766,6 @@ botaoIdioma.addEventListener("click", () => {
 // ======================================
 
 function carregarConteudoPortfolio() {
-
     carregarInicio();
     carregarSobre();
     carregarProjetos();
@@ -713,7 +773,6 @@ function carregarConteudoPortfolio() {
     carregarTecnologias();
     carregarContato();
     carregarRodape();
-
 }
 
 carregarConteudoPortfolio();

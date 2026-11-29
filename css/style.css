@@ -874,3 +874,58 @@ body.light {
         max-width: 100%;
     }
 }
+
+/* ======================================
+   LOGOS DAS TECNOLOGIAS
+====================================== */
+
+.tecnologia-logos {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    min-height: 65px;
+    margin-bottom: 18px;
+}
+
+.tecnologia-logo {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    transition: transform 0.3s ease;
+}
+
+.tecnologia-logo:hover {
+    transform: translateY(-5px) scale(1.08);
+}
+
+.tecnologia-card {
+    text-align: center;
+}
+
+.tecnologia-card h2 {
+    margin-bottom: 12px;
+}
+
+/* Ajuste para celulares */
+
+@media (max-width: 600px) {
+    .tecnologia-logo {
+        width: 42px;
+        height: 42px;
+    }
+
+    .tecnologia-logos {
+        gap: 14px;
+    }
+}
+/* ======================================
+   STATUS CONCLUÍDO E PUBLICADO
+====================================== */
+
+.status-curso.concluido,
+.status-projeto.publicado {
+    background: rgba(34, 197, 94, 0.15);
+    color: #22c55e;
+    border: 1px solid rgba(34, 197, 94, 0.35);
+}
