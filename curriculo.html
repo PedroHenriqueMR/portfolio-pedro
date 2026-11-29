@@ -1,0 +1,395 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Currículo profissional de Pedro Henrique Martins Ribeiro.">
+
+    <title>Currículo | Pedro Henrique Martins Ribeiro</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px 15px;
+            background: #e5e7eb;
+            color: #222;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 10.5pt;
+            line-height: 1.45;
+        }
+
+        .acoes {
+            max-width: 850px;
+            margin: 0 auto 20px;
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .acoes button,
+        .acoes a {
+            padding: 11px 18px;
+            border: none;
+            border-radius: 5px;
+            background: #0f2742;
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .pagina {
+            width: 210mm;
+            min-height: 297mm;
+            margin: 0 auto 25px;
+            padding: 17mm 18mm;
+            background: white;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.12);
+        }
+
+        h1 {
+            margin: 0;
+            color: #0f2742;
+            font-size: 25pt;
+            line-height: 1.2;
+        }
+
+        .cargo-alvo {
+            margin-top: 7px;
+            color: #333;
+            font-size: 12pt;
+            font-weight: bold;
+        }
+
+        .contatos {
+            margin-top: 12px;
+            padding-bottom: 13px;
+            border-bottom: 2px solid #0f2742;
+            color: #444;
+            font-size: 9pt;
+            overflow-wrap: anywhere;
+        }
+
+        .contatos p {
+            margin: 3px 0;
+        }
+
+        .contatos a {
+            color: #222;
+            text-decoration: none;
+        }
+
+        h2 {
+            margin: 18px 0 8px;
+            padding-bottom: 4px;
+            border-bottom: 1px solid #aab4c0;
+            color: #0f2742;
+            font-size: 12pt;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        p {
+            margin: 5px 0;
+        }
+
+        .experiencia,
+        .formacao-item,
+        .projeto {
+            margin-bottom: 13px;
+            break-inside: avoid;
+        }
+
+        .titulo-item {
+            font-weight: bold;
+            color: #222;
+        }
+
+        .periodo {
+            color: #555;
+            font-size: 9.5pt;
+        }
+
+        ul {
+            margin: 5px 0 0;
+            padding-left: 19px;
+        }
+
+        li {
+            margin-bottom: 3px;
+        }
+
+        .lista-competencias {
+            display: block;
+        }
+
+        .rodape {
+            margin-top: 20px;
+            padding-top: 8px;
+            border-top: 1px solid #ddd;
+            color: #777;
+            font-size: 8.5pt;
+            text-align: center;
+        }
+
+        @page {
+            size: A4;
+            margin: 0;
+        }
+
+        @media print {
+            body {
+                padding: 0;
+                background: white;
+            }
+
+            .acoes {
+                display: none;
+            }
+
+            .pagina {
+                width: 210mm;
+                height: 297mm;
+                min-height: 297mm;
+                margin: 0;
+                padding: 17mm 18mm;
+                box-shadow: none;
+                overflow: hidden;
+            }
+
+            .quebra-pagina {
+                break-before: page;
+                page-break-before: always;
+            }
+
+            a {
+                color: #222;
+            }
+        }
+
+        @media screen and (max-width: 800px) {
+            .pagina {
+                width: 100%;
+                min-height: auto;
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="acoes">
+        <a href="index.html">Voltar ao portfólio</a>
+        <button onclick="window.print()">Gerar PDF / Imprimir</button>
+    </div>
+
+    <main>
+
+        <!-- PÁGINA 1 -->
+        <section class="pagina">
+
+            <header>
+                <h1 id="nome"></h1>
+                <div class="cargo-alvo" id="objetivo"></div>
+
+                <div class="contatos" id="contatos"></div>
+            </header>
+
+            <section>
+                <h2>Resumo profissional</h2>
+                <p id="resumo"></p>
+            </section>
+
+            <section>
+                <h2>Experiência profissional</h2>
+                <div id="experiencias"></div>
+            </section>
+
+
+        </section>
+
+        <!-- PÁGINA 2 -->
+        <section class="pagina quebra-pagina">
+
+            <section>
+                <h2>Formação acadêmica</h2>
+                <div id="formacao"></div>
+            </section>
+
+            <section>
+                <h2>Conhecimentos técnicos</h2>
+                <div id="tecnologias"></div>
+            </section>
+
+            <section>
+                <h2>Competências</h2>
+                <div id="competencias"></div>
+            </section>
+
+            <section>
+                <h2>Idiomas</h2>
+                <div id="idiomas"></div>
+            </section>
+
+            <section>
+                <h2>Projeto em destaque</h2>
+                <div id="projeto"></div>
+            </section>
+
+        </section>
+
+    </main>
+
+    <script src="js/dados.js"></script>
+
+    <script>
+        const dados = dadosPortfolio;
+
+        function formatarPeriodo(data, somenteMes = false) {
+            if (!data) return "";
+
+            const partes = data.split("-");
+            const ano = partes[0];
+
+            const meses = [
+                "Jan", "Fev", "Mar", "Abr",
+                "Mai", "Jun", "Jul", "Ago",
+                "Set", "Out", "Nov", "Dez"
+            ];
+
+            if (somenteMes && partes[1]) {
+                return `${meses[Number(partes[1]) - 1]}/${ano}`;
+            }
+
+            return new Date(data + "T12:00:00")
+                .toLocaleDateString("pt-BR");
+        }
+
+        function carregarDados() {
+
+            const pessoa = dados.pessoal;
+
+            document.getElementById("nome").textContent =
+                pessoa.nome;
+
+            document.getElementById("objetivo").textContent =
+                pessoa.objetivo;
+
+            document.getElementById("contatos").innerHTML = `
+                <p>${pessoa.cidade} - ${pessoa.estado} |
+                ${pessoa.telefone} |
+                <a href="mailto:${pessoa.email}">${pessoa.email}</a></p>
+
+                <p>
+                    LinkedIn: ${pessoa.linkedin} |
+                    GitHub: ${pessoa.github}
+                </p>
+            `;
+
+            document.getElementById("resumo").textContent =
+                dados.sobre.descricao;
+
+            // EXPERIÊNCIAS
+            document.getElementById("experiencias").innerHTML =
+                dados.experiencias.map(item => `
+                    <article class="experiencia">
+                        <div class="titulo-item">
+                            ${item.cargo} | ${item.empresa}
+                        </div>
+
+                        <div class="periodo">
+                            ${formatarPeriodo(item.inicio, true)}
+                            – ${formatarPeriodo(item.fim, true)}
+                        </div>
+
+                        <ul>
+                            ${item.atividades.map(atividade =>
+                                `<li>${atividade}</li>`
+                            ).join("")}
+                        </ul>
+                    </article>
+                `).join("");
+
+            // FORMAÇÃO
+            document.getElementById("formacao").innerHTML =
+                dados.formacao.map(item => {
+                    const inicio = formatarPeriodo(item.inicio, true);
+                    const fim = formatarPeriodo(item.conclusao, true);
+
+                    const status = item.concluido ||
+                        new Date() > new Date(item.conclusao + "T23:59:59")
+                        ? "Concluído"
+                        : "Em andamento";
+
+                    return `
+                        <article class="formacao-item">
+                            <div class="titulo-item">${item.curso}</div>
+                            <p>${item.instituicao}</p>
+                            <p class="periodo">
+                                ${inicio} – ${fim} | ${status}
+                                ${item.modalidade ? "| " + item.modalidade : ""}
+                            </p>
+                        </article>
+                    `;
+                }).join("");
+
+            // TECNOLOGIAS
+            document.getElementById("tecnologias").innerHTML =
+                dados.tecnologias.map(item => `
+                    <p>
+                        <strong>${item.nome}:</strong>
+                        ${item.nivel} — ${item.status}
+                    </p>
+                `).join("");
+
+            // COMPETÊNCIAS
+            document.getElementById("competencias").innerHTML =
+                dados.competencias.map(item => `
+                    <p>
+                        <strong>${item.nome}:</strong> ${item.nivel}
+                    </p>
+                `).join("");
+
+            // IDIOMAS
+            document.getElementById("idiomas").innerHTML =
+                dados.sobre.idiomas.map(item => `
+                    <p>
+                        <strong>${item.nome}:</strong> ${item.nivel}
+                    </p>
+                `).join("");
+
+            // PROJETO
+            const projeto = dados.projetos.find(item => item.destaque)
+                || dados.projetos[0];
+
+            if (projeto) {
+                document.getElementById("projeto").innerHTML = `
+                    <article class="projeto">
+                        <div class="titulo-item">${projeto.nome}</div>
+                        <p>${projeto.descricao}</p>
+                        <p>
+                            <strong>Demonstração:</strong>
+                            ${projeto.demonstracao}
+                        </p>
+                        <p>
+                            <strong>Repositório:</strong>
+                            ${projeto.repositorio}
+                        </p>
+                        <p>${projeto.desenvolvimento}</p>
+                    </article>
+                `;
+            }
+        }
+
+        carregarDados();
+    </script>
+
+</body>
+</html>
