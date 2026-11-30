@@ -1,3 +1,4 @@
+
 // ======================================
 // CONFIGURAÇÕES DE IDIOMA
 // ======================================
@@ -9,7 +10,6 @@ let idiomaAtual = "pt";
 const traducoes = {
     pt: {
         menu: ["Início", "Sobre mim", "Projetos", "Formação", "Tecnologias", "Contato"],
-
         inicioEtiqueta: "ESTUDANTE DE SISTEMAS DE INFORMAÇÃO",
         inicioTitulo: "Olá, eu sou",
         inicioNome: "Pedro Henrique.",
@@ -20,27 +20,30 @@ const traducoes = {
         curriculoBotao: "Baixar currículo PDF",
         aprendizado: "Aprendizado contínuo",
         aprendizadoDescricao: "Desenvolvendo conhecimentos e criando projetos para evoluir na área de tecnologia.",
-
         sobre: "Sobre mim",
         idade: "Idade",
         localizacao: "Localização",
         experiencia: "Experiência profissional",
         idiomas: "Idiomas",
-
         projetos: "Projetos",
         projetosDescricao: "Conheça alguns dos projetos que desenvolvi durante minha jornada de aprendizado.",
         acessarProjeto: "Acessar projeto",
         codigoFonte: "Ver código-fonte",
         publicado: "Publicado",
-
         formacao: "Formação acadêmica",
         modalidade: "Modalidade",
         concluido: "Concluído",
         andamento: "Em andamento",
-
         tecnologias: "Tecnologias",
-        tecnologiasDescricao: "Tecnologias e ferramentas que utilizo e estou desenvolvendo durante minha jornada na área de TI.",
-
+        tecnologiasDescricao: "Conheça as tecnologias e ferramentas que utilizo e estou desenvolvendo durante minha jornada na área de TI.",
+        programacao: "Programação",
+        programacaoDescricao: "Linguagens de programação que estou estudando e aplicando em projetos.",
+        bancoDados: "Banco de Dados",
+        bancoDadosDescricao: "Tecnologias para armazenamento e gerenciamento de dados.",
+        ferramentas: "Ferramentas e Desenvolvimento",
+        ferramentasDescricao: "Ferramentas que utilizo para desenvolver, versionar e integrar projetos.",
+        produtividade: "Produtividade e IA",
+        produtividadeDescricao: "Ferramentas que apoiam meu aprendizado e aumentam minha produtividade.",
         contato: "Contato",
         contatoDescricao: "Tem alguma oportunidade ou projeto em mente? Entre em contato comigo.",
         vamosConversar: "Vamos conversar!",
@@ -56,13 +59,11 @@ const traducoes = {
         placeholderAssunto: "Assunto da mensagem",
         placeholderMensagem: "Escreva sua mensagem",
         enviar: "Enviar mensagem",
-
         rodape: "Pedro Henrique Martins Ribeiro. Todos os direitos reservados."
     },
 
     en: {
         menu: ["Home", "About me", "Projects", "Education", "Technologies", "Contact"],
-
         inicioEtiqueta: "INFORMATION SYSTEMS STUDENT",
         inicioTitulo: "Hello, I'm",
         inicioNome: "Pedro Henrique.",
@@ -73,27 +74,30 @@ const traducoes = {
         curriculoBotao: "Download resume PDF",
         aprendizado: "Continuous learning",
         aprendizadoDescricao: "Developing new skills and creating projects to grow in the technology field.",
-
         sobre: "About me",
         idade: "Age",
         localizacao: "Location",
         experiencia: "Professional experience",
         idiomas: "Languages",
-
         projetos: "Projects",
         projetosDescricao: "Explore some of the projects I have developed throughout my learning journey.",
         acessarProjeto: "View project",
         codigoFonte: "View source code",
         publicado: "Published",
-
         formacao: "Academic education",
         modalidade: "Study mode",
         concluido: "Completed",
         andamento: "In progress",
-
         tecnologias: "Technologies",
-        tecnologiasDescricao: "Technologies and tools I use and am currently learning throughout my journey in IT.",
-
+        tecnologiasDescricao: "Explore the technologies and tools I use and am currently developing throughout my journey in IT.",
+        programacao: "Programming",
+        programacaoDescricao: "Programming languages I am studying and applying in projects.",
+        bancoDados: "Database",
+        bancoDadosDescricao: "Technologies for data storage and management.",
+        ferramentas: "Tools and Development",
+        ferramentasDescricao: "Tools I use to develop, version and integrate projects.",
+        produtividade: "Productivity and AI",
+        produtividadeDescricao: "Tools that support my learning and improve my productivity.",
         contato: "Contact",
         contatoDescricao: "Have an opportunity or project in mind? Feel free to contact me.",
         vamosConversar: "Let's talk!",
@@ -109,7 +113,6 @@ const traducoes = {
         placeholderAssunto: "Message subject",
         placeholderMensagem: "Write your message",
         enviar: "Send message",
-
         rodape: "Pedro Henrique Martins Ribeiro. All rights reserved."
     }
 };
@@ -135,6 +138,8 @@ const dicionarioDados = {
     "Publicado": "Published",
     "Concluído": "Completed",
     "Em andamento": "In progress",
+    "Em uso": "Currently using",
+    "Conhecimento aplicado": "Applied knowledge",
 
     "Bacharelado em Sistemas de Informação": "Bachelor's Degree in Information Systems",
     "MBA em Logística e Gestão da Cadeia de Suprimentos": "MBA in Logistics and Supply Chain Management",
@@ -178,17 +183,32 @@ const dicionarioDados = {
         "Project developed with the assistance of Artificial Intelligence tools."
 };
 
-function traduzirDado(texto) {
+function traduzirDado(valor) {
     if (idiomaAtual === "pt") {
-        return texto;
+        return valor;
     }
 
-    return dicionarioDados[texto] || texto;
+    return dicionarioDados[valor] || valor;
 }
 
 function texto(chave) {
     return traducoes[idiomaAtual][chave];
 }
+
+// ======================================
+// LOGOTIPOS
+// ======================================
+
+const logosInstituicoes = {
+    "Faculdade UNA": "https://images.seeklogo.com/logo-png/33/1/faculdade-una-logo-png_seeklogo-339716.png",
+    "Faculdade Anhanguera": "https://iconlogovector.com/uploads/images/2026/04/lg-69f28fb00f378-Anhanguera.webp",
+    "Faculdade Pitágoras": "https://images.seeklogo.com/logo-png/21/1/faculdade-pitagoras-logo-png_seeklogo-216203.png"
+};
+
+const logosEmpresas = {
+    "Valence JCB": "https://media.licdn.com/dms/image/v2/D4D05AQF3qq4UcGmJPA/feedshare-thumbnail_720_1280/feedshare-thumbnail_720_1280/0/1727358666150?e=2147483647&t=0AzpbSIO1UXZ4hdPtSDcIJel6Z9LOcBBVE3qVEtXivw&v=beta",
+    "JB Conservadora": "https://images.seeklogo.com/logo-png/36/1/jb-conservadora-logo-png_seeklogo-365634.png"
+};
 
 // ======================================
 // NAVEGAÇÃO ENTRE AS PÁGINAS
@@ -230,7 +250,6 @@ document.querySelectorAll('a[href^="#"]').forEach((link) => {
         event.preventDefault();
 
         const destino = link.getAttribute("href").substring(1);
-
         abrirPagina(destino || "inicio");
     });
 });
@@ -245,6 +264,8 @@ abrirPagina(paginaInicial || "inicio");
 const botaoTema = document.getElementById("theme-toggle");
 
 function atualizarBotaoTema() {
+    if (!botaoTema) return;
+
     if (document.body.classList.contains("light")) {
         botaoTema.textContent = "☾";
         botaoTema.setAttribute("aria-label", "Ativar tema escuro");
@@ -262,17 +283,18 @@ if (temaSalvo === "claro") {
 
 atualizarBotaoTema();
 
-botaoTema.addEventListener("click", () => {
-    document.body.classList.toggle("light");
+if (botaoTema) {
+    botaoTema.addEventListener("click", () => {
+        document.body.classList.toggle("light");
 
-    const temaAtual = document.body.classList.contains("light")
-        ? "claro"
-        : "escuro";
+        const temaAtual = document.body.classList.contains("light")
+            ? "claro"
+            : "escuro";
 
-    localStorage.setItem("tema", temaAtual);
-
-    atualizarBotaoTema();
-});
+        localStorage.setItem("tema", temaAtual);
+        atualizarBotaoTema();
+    });
+}
 
 // ======================================
 // IDADE E DATAS
@@ -328,11 +350,70 @@ function obterStatusCurso(curso) {
 }
 
 // ======================================
+// ÍCONES DO APRENDIZADO CONTÍNUO
+// ======================================
+
+function carregarIconesAprendizado() {
+    const container = document.querySelector(".destaque-tecnologias");
+
+    if (!container) return;
+
+    const icones = [
+        {
+            nome: "Python",
+            imagem: "https://cdn.simpleicons.org/python/3776AB"
+        },
+        {
+            nome: "SQL",
+            imagem: "",
+            svg: `
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <ellipse cx="12" cy="5" rx="8" ry="3"/>
+                    <path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/>
+                    <path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>
+                </svg>
+            `
+        },
+        {
+            nome: "Git",
+            imagem: "https://cdn.simpleicons.org/git/F05032"
+        },
+        {
+            nome: "APIs",
+            imagem: "",
+            svg: `
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M8 5 3 12l5 7"/>
+                    <path d="m16 5 5 7-5 7"/>
+                    <path d="m14 3-4 18"/>
+                </svg>
+            `
+        }
+    ];
+
+    container.innerHTML = icones.map(icone => `
+        <span
+            class="destaque-icone"
+            title="${icone.nome}"
+            role="img"
+            aria-label="${icone.nome}"
+        >
+            ${icone.imagem
+                ? `<img src="${icone.imagem}" alt="" loading="lazy">`
+                : icone.svg
+            }
+        </span>
+    `).join("");
+}
+
+// ======================================
 // PÁGINA INICIAL
 // ======================================
 
 function carregarInicio() {
     const secao = document.getElementById("inicio");
+
+    if (!secao) return;
 
     secao.querySelector(".inicio-etiqueta").textContent =
         texto("inicioEtiqueta");
@@ -348,9 +429,9 @@ function carregarInicio() {
 
     const botoes = secao.querySelectorAll(".inicio-acoes a");
 
-    botoes[0].textContent = texto("projetosBotao");
-    botoes[1].textContent = texto("contatoBotao");
-    botoes[2].textContent = texto("curriculoBotao");
+    if (botoes[0]) botoes[0].textContent = texto("projetosBotao");
+    if (botoes[1]) botoes[1].textContent = texto("contatoBotao");
+    if (botoes[2]) botoes[2].textContent = texto("curriculoBotao");
 
     secao.querySelector(".destaque-card h3").textContent =
         texto("aprendizado");
@@ -358,7 +439,8 @@ function carregarInicio() {
     secao.querySelector(".destaque-card p").textContent =
         texto("aprendizadoDescricao");
 
-    // Ícones sociais do início: atualiza só o nome acessível, sem apagar o ícone
+    carregarIconesAprendizado();
+
     const linksRedes = secao.querySelectorAll(".inicio-redes a");
 
     const nomesRedes = [
@@ -367,6 +449,8 @@ function carregarInicio() {
     ];
 
     linksRedes.forEach((link, indice) => {
+        if (!nomesRedes[indice]) return;
+
         link.setAttribute("aria-label", nomesRedes[indice]);
         link.setAttribute("title", nomesRedes[indice]);
     });
@@ -378,6 +462,7 @@ function carregarInicio() {
 
 function carregarSobre() {
     const secao = document.getElementById("sobre");
+    if (!secao) return;
 
     const idade = calcularIdade(dadosPortfolio.pessoal.nascimento);
 
@@ -385,11 +470,9 @@ function carregarSobre() {
         <h1>${texto("sobre")}</h1>
 
         <div class="conteudo-sobre">
-
             <p>${traduzirDado(dadosPortfolio.sobre.descricao)}</p>
 
             <div class="informacoes-pessoais">
-
                 <div class="info-card">
                     <strong>${texto("idade")}</strong>
                     <span>${idade} ${idiomaAtual === "pt" ? "anos" : "years old"}</span>
@@ -402,50 +485,68 @@ function carregarSobre() {
                         ${dadosPortfolio.pessoal.estado}
                     </span>
                 </div>
-
             </div>
 
             <h2>${texto("experiencia")}</h2>
 
             <div class="lista-experiencias">
-
                 ${dadosPortfolio.experiencias.map(experiencia => `
-                    <article class="info-card">
+                    <article class="info-card card-experiencia">
+                        <div class="logo-empresa">
+                            <img
+                                src="${logosEmpresas[experiencia.empresa] || ""}"
+                                alt="Logo ${experiencia.empresa}"
+                                loading="lazy"
+                            >
+                        </div>
 
-                        <h3>${experiencia.empresa}</h3>
+                        <div class="dados-experiencia">
+                            <h3>${experiencia.empresa}</h3>
+                            <strong>${traduzirDado(experiencia.cargo)}</strong>
 
-                        <strong>${traduzirDado(experiencia.cargo)}</strong>
+                            <p>
+                                ${formatarData(experiencia.inicio)}
+                                ${idiomaAtual === "pt" ? "até" : "to"}
+                                ${formatarData(experiencia.fim)}
+                            </p>
 
-                        <p>
-                            ${formatarData(experiencia.inicio)}
-                            ${idiomaAtual === "pt" ? "até" : "to"}
-                            ${formatarData(experiencia.fim)}
-                        </p>
-
-                        <ul>
-                            ${experiencia.atividades.map(atividade => `
-                                <li>${traduzirDado(atividade)}</li>
-                            `).join("")}
-                        </ul>
-
+                            <ul>
+                                ${experiencia.atividades.map(atividade => `
+                                    <li>${traduzirDado(atividade)}</li>
+                                `).join("")}
+                            </ul>
+                        </div>
                     </article>
                 `).join("")}
-
             </div>
 
             <h2>${texto("idiomas")}</h2>
 
             <div class="lista-idiomas">
+                ${dadosPortfolio.sobre.idiomas.map(idioma => {
+                    const bandeira = idioma.nome === "Português"
+                        ? "https://flagcdn.com/w80/br.png"
+                        : "https://flagcdn.com/w80/gb.png";
 
-                ${dadosPortfolio.sobre.idiomas.map(idioma => `
-                    <div class="info-card">
-                        <strong>${traduzirDado(idioma.nome)}</strong>
-                        <span>${traduzirDado(idioma.nivel)}</span>
-                    </div>
-                `).join("")}
+                    return `
+                        <div class="info-card card-idioma">
+                            <span class="bandeira-idioma" aria-hidden="true">
+                                <img
+                                    src="${bandeira}"
+                                    alt=""
+                                    loading="lazy"
+                                    style="width: 42px; height: 28px; object-fit: cover; border-radius: 4px;"
+                                >
+                            </span>
 
+                            <div>
+                                <strong>${traduzirDado(idioma.nome)}</strong>
+                                <span>${traduzirDado(idioma.nivel)}</span>
+                            </div>
+                        </div>
+                    `;
+                }).join("")}
             </div>
-
         </div>
     `;
 }
@@ -456,6 +557,7 @@ function carregarSobre() {
 
 function carregarProjetos() {
     const secao = document.getElementById("projetos");
+    if (!secao) return;
 
     secao.innerHTML = `
         <h1>${texto("projetos")}</h1>
@@ -465,10 +567,8 @@ function carregarProjetos() {
         </p>
 
         <div class="grade-projetos">
-
             ${dadosPortfolio.projetos.map(projeto => `
                 <article class="projeto-card">
-
                     ${projeto.imagem
                         ? `
                             <img
@@ -486,7 +586,6 @@ function carregarProjetos() {
                     }
 
                     <div class="projeto-conteudo">
-
                         <span class="categoria">
                             ${traduzirDado(projeto.categoria)}
                         </span>
@@ -509,7 +608,6 @@ function carregarProjetos() {
                         }
 
                         <div class="botoes-projeto">
-
                             ${projeto.demonstracao
                                 ? `
                                     <a
@@ -537,13 +635,10 @@ function carregarProjetos() {
                                 `
                                 : ""
                             }
-
                         </div>
-
                     </div>
                 </article>
             `).join("")}
-
         </div>
     `;
 }
@@ -554,41 +649,47 @@ function carregarProjetos() {
 
 function carregarFormacao() {
     const secao = document.getElementById("formacao");
+    if (!secao) return;
 
     secao.innerHTML = `
         <h1>${texto("formacao")}</h1>
 
         <div class="lista-formacao">
-
             ${dadosPortfolio.formacao.map(curso => {
                 const status = obterStatusCurso(curso);
                 const concluido = status === texto("concluido");
 
                 return `
-                    <article class="info-card">
+                    <article class="info-card card-formacao">
+                        <div class="logo-instituicao">
+                            <img
+                                src="${logosInstituicoes[curso.instituicao] || ""}"
+                                alt="Logo ${curso.instituicao}"
+                                loading="lazy"
+                            >
+                        </div>
 
-                        <h2>${traduzirDado(curso.curso)}</h2>
+                        <div class="dados-formacao">
+                            <h2>${traduzirDado(curso.curso)}</h2>
+                            <p>${traduzirDado(curso.instituicao)}</p>
 
-                        <p>${traduzirDado(curso.instituicao)}</p>
+                            ${curso.modalidade
+                                ? `<p>${texto("modalidade")}: ${traduzirDado(curso.modalidade)}</p>`
+                                : ""
+                            }
 
-                        ${curso.modalidade
-                            ? `<p>${texto("modalidade")}: ${traduzirDado(curso.modalidade)}</p>`
-                            : ""
-                        }
+                            <p>
+                                ${formatarData(curso.inicio)} -
+                                ${formatarData(curso.conclusao)}
+                            </p>
 
-                        <p>
-                            ${formatarData(curso.inicio)} -
-                            ${formatarData(curso.conclusao)}
-                        </p>
-
-                        <span class="status-curso ${concluido ? "concluido" : ""}">
-                            ${status}
-                        </span>
-
+                            <span class="status-curso ${concluido ? "concluido" : ""}">
+                                ${status}
+                            </span>
+                        </div>
                     </article>
                 `;
             }).join("")}
-
         </div>
     `;
 }
@@ -599,54 +700,117 @@ function carregarFormacao() {
 
 function carregarTecnologias() {
     const secao = document.getElementById("tecnologias");
+    if (!secao) return;
 
-    const logos = {
-        "Python": [
-            {
-                imagem: "https://cdn.simpleicons.org/python/3776AB",
-                nome: "Python"
-            }
-        ],
+    const categorias = [
+        {
+            titulo: texto("programacao"),
+            descricao: texto("programacaoDescricao"),
+            icone: "code",
+            tecnologias: [
+                {
+                    nome: "Python",
+                    imagem: "https://cdn.simpleicons.org/python/3776AB",
+                    nivel: "Básico",
+                    status: "Em desenvolvimento"
+                }
+            ]
+        },
+        {
+            titulo: texto("bancoDados"),
+            descricao: texto("bancoDadosDescricao"),
+            icone: "database",
+            tecnologias: [
+                {
+                    nome: "SQL",
+                    imagem: "",
+                    nivel: "Em aprendizado",
+                    status: "Em desenvolvimento"
+                }
+            ]
+        },
+        {
+            titulo: texto("ferramentas"),
+            descricao: texto("ferramentasDescricao"),
+            icone: "wrench",
+            tecnologias: [
+                {
+                    nome: "Git",
+                    imagem: "https://cdn.simpleicons.org/git/F05032",
+                    nivel: "Conhecimentos em desenvolvimento",
+                    status: "Em desenvolvimento"
+                },
+                {
+                    nome: "GitHub",
+                    imagem: "https://cdn.simpleicons.org/github",
+                    nivel: "Conhecimentos em desenvolvimento",
+                    status: "Em desenvolvimento"
+                },
+                {
+                    nome: "VS Code",
+                    imagem: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vscode/vscode-original.svg",
+                    nivel: "Em uso",
+                    status: "Em desenvolvimento"
+                },
+                {
+                    nome: "APIs",
+                    imagem: "https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6/svgs/solid/code-branch.svg",
+                    nivel: "Conhecimentos em desenvolvimento",
+                    status: "Em desenvolvimento"
+                }
+            ]
+        },
+        {
+            titulo: texto("produtividade"),
+            descricao: texto("produtividadeDescricao"),
+            icone: "sparkles",
+            tecnologias: [
+                {
+                    nome: "Excel",
+                    imagem: "https://img.icons8.com/color/96/microsoft-excel-2019--v1.png",
+                    nivel: "Intermediário",
+                    status: "Conhecimento aplicado"
+                },
+                {
+                    nome: "Word",
+                    imagem: "https://img.icons8.com/color/96/microsoft-word-2019--v1.png",
+                    nivel: "Intermediário",
+                    status: "Conhecimento aplicado"
+                },
+                {
+                    nome: "Inteligência Artificial",
+                    imagem: "https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6/svgs/solid/brain.svg",
+                    nivel: "Utilização de ferramentas de IA",
+                    status: "Em desenvolvimento"
+                }
+            ]
+        }
+    ];
 
-        "SQL": [
-            {
-                imagem: "https://cdn.simpleicons.org/postgresql/4169E1",
-                nome: "PostgreSQL"
-            }
-        ],
-
-        "Git e GitHub": [
-            {
-                imagem: "https://cdn.simpleicons.org/git/F05032",
-                nome: "Git"
-            },
-            {
-                // Preto por padrão; o CSS inverte para branco no tema escuro
-                imagem: "https://cdn.simpleicons.org/github",
-                nome: "GitHub"
-            }
-        ],
-
-        "APIs": [
-            {
-                imagem: "https://cdn.simpleicons.org/fastapi/009688",
-                nome: "FastAPI"
-            }
-        ],
-
-        "Inteligência Artificial": [
-            {
-                imagem: "https://icons.iconarchive.com/icons/simpleicons-team/simple/128/openai-icon.png",
-                nome: "OpenAI"
-            }
-        ],
-
-        "Excel": [
-            {
-                imagem: "https://icons.iconarchive.com/icons/simpleicons-team/simple/128/microsoft-excel-icon.png",
-                nome: "Microsoft Excel"
-            }
-        ]
+    const icones = {
+        code: `
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m8 5-7 7 7 7M16 5l7 7-7 7M14 3l-4 18"/>
+            </svg>
+        `,
+        database: `
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <ellipse cx="12" cy="5" rx="9" ry="3"/>
+                <path d="M3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5"/>
+                <path d="M3 12c0 1.7 4 3 9 3s9-1.3 9-3"/>
+            </svg>
+        `,
+        wrench: `
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M14.7 6.3a5 5 0 0 0-6.4 6.4L2 19l3 3 6.3-6.3a5 5 0 0 0 6.4-6.4L14 13l-3-3z"/>
+            </svg>
+        `,
+        sparkles: `
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m12 3 2 6 6 2-6 2-2 6-2-6-6-2 6-2 2-6Z"/>
+                <path d="m19 14 1 3 3 1-3 1-1 3-1-3-3-1 3-1 1-3Z"/>
+            </svg>
+        `
     };
 
     secao.innerHTML = `
@@ -656,31 +820,42 @@ function carregarTecnologias() {
             ${texto("tecnologiasDescricao")}
         </p>
 
-        <div class="grade-tecnologias">
+        <div class="grade-categorias-tecnologias">
+            ${categorias.map(categoria => `
+                <article class="categoria-tecnologia-card">
+                    <div class="categoria-tecnologia-cabecalho">
+                        <div class="categoria-tecnologia-icone">
+                            ${icones[categoria.icone] || ""}
+                        </div>
 
-            ${dadosPortfolio.tecnologias.map(tecnologia => `
-                <article class="info-card tecnologia-card">
-
-                    <div class="tecnologia-logos">
-                        ${(logos[tecnologia.nome] || []).map(logo => `
-                            <img
-                                src="${logo.imagem}"
-                                alt="Logo ${logo.nome}"
-                                class="tecnologia-logo"
-                                loading="lazy"
-                            >
-                        `).join("")}
+                        <div>
+                            <h2>${categoria.titulo}</h2>
+                            <p>${categoria.descricao}</p>
+                        </div>
                     </div>
 
-                    <h2>${traduzirDado(tecnologia.nome)}</h2>
+                    <div class="lista-tecnologias">
+                        ${categoria.tecnologias.map(tecnologia => `
+                            <div class="item-tecnologia">
+                                <div class="item-tecnologia-icone">
+                                    ${tecnologia.imagem
+                                        ? `<img src="${tecnologia.imagem}" alt="Logo ${tecnologia.nome}" loading="lazy" onerror="this.style.display='none'">`
+                                        : tecnologia.nome === "SQL"
+                                            ? icones.database
+                                            : tecnologia.nome === "APIs"
+                                                ? '<span class="api-icone">API</span>'
+                                                : ""
+                                    }
+                                </div>
 
-                    <p>${traduzirDado(tecnologia.nivel)}</p>
-
-                    <span>${traduzirDado(tecnologia.status)}</span>
-
+                                <h3>${tecnologia.nome}</h3>
+                                <p>${traduzirDado(tecnologia.nivel)}</p>
+                                <span>${traduzirDado(tecnologia.status)}</span>
+                            </div>
+                        `).join("")}
+                    </div>
                 </article>
             `).join("")}
-
         </div>
     `;
 }
@@ -691,17 +866,15 @@ function carregarTecnologias() {
 
 function carregarContato() {
     const secao = document.getElementById("contato");
+    if (!secao) return;
 
-    secao.querySelector("h1").textContent =
-        texto("contato");
-
+    secao.querySelector("h1").textContent = texto("contato");
     secao.querySelector(".contato-descricao").textContent =
         texto("contatoDescricao");
 
     secao.querySelector(".contato-informacoes h2").textContent =
         texto("vamosConversar");
 
-    // Ícones de contato: atualiza só o nome acessível, sem apagar o ícone
     const links = secao.querySelectorAll(".contato-informacoes a");
 
     const nomesLinks = [
@@ -711,6 +884,8 @@ function carregarContato() {
     ];
 
     links.forEach((link, indice) => {
+        if (!nomesLinks[indice]) return;
+
         link.setAttribute("aria-label", nomesLinks[indice]);
         link.setAttribute("title", nomesLinks[indice]);
     });
@@ -730,20 +905,17 @@ function carregarContato() {
         }
     });
 
-    document.getElementById("nome").placeholder =
-        texto("placeholderNome");
+    const campoNome = document.getElementById("nome");
+    const campoEmail = document.getElementById("email");
+    const campoAssunto = document.getElementById("assunto");
+    const campoMensagem = document.getElementById("mensagem");
+    const botaoEnviar = secao.querySelector('button[type="submit"]');
 
-    document.getElementById("email").placeholder =
-        texto("placeholderEmail");
-
-    document.getElementById("assunto").placeholder =
-        texto("placeholderAssunto");
-
-    document.getElementById("mensagem").placeholder =
-        texto("placeholderMensagem");
-
-    secao.querySelector('button[type="submit"]').textContent =
-        texto("enviar");
+    if (campoNome) campoNome.placeholder = texto("placeholderNome");
+    if (campoEmail) campoEmail.placeholder = texto("placeholderEmail");
+    if (campoAssunto) campoAssunto.placeholder = texto("placeholderAssunto");
+    if (campoMensagem) campoMensagem.placeholder = texto("placeholderMensagem");
+    if (botaoEnviar) botaoEnviar.textContent = texto("enviar");
 }
 
 // ======================================
@@ -752,11 +924,16 @@ function carregarContato() {
 
 function carregarRodape() {
     const ano = new Date().getFullYear();
+    const anoElemento = document.getElementById("current-year");
+    const textoRodape = document.querySelector("footer p");
 
-    document.getElementById("current-year").textContent = ano;
+    if (anoElemento) {
+        anoElemento.textContent = ano;
+    }
 
-    document.querySelector("footer p").innerHTML =
-        `© ${ano} ${texto("rodape")}`;
+    if (textoRodape) {
+        textoRodape.innerHTML = `© ${ano} ${texto("rodape")}`;
+    }
 }
 
 // ======================================
@@ -767,7 +944,9 @@ function atualizarIdioma() {
     const textos = traducoes[idiomaAtual];
 
     linksMenu.forEach((link, indice) => {
-        link.textContent = textos.menu[indice];
+        if (textos.menu[indice]) {
+            link.textContent = textos.menu[indice];
+        }
     });
 
     carregarInicio();
@@ -778,18 +957,20 @@ function atualizarIdioma() {
     carregarContato();
     carregarRodape();
 
-    botaoIdioma.textContent =
-        idiomaAtual === "pt" ? "EN" : "PT";
+    if (botaoIdioma) {
+        botaoIdioma.textContent = idiomaAtual === "pt" ? "EN" : "PT";
+    }
 
     document.documentElement.lang =
         idiomaAtual === "pt" ? "pt-BR" : "en";
 }
 
-botaoIdioma.addEventListener("click", () => {
-    idiomaAtual = idiomaAtual === "pt" ? "en" : "pt";
-
-    atualizarIdioma();
-});
+if (botaoIdioma) {
+    botaoIdioma.addEventListener("click", () => {
+        idiomaAtual = idiomaAtual === "pt" ? "en" : "pt";
+        atualizarIdioma();
+    });
+}
 
 // ======================================
 // CARREGAR CONTEÚDO INICIAL
