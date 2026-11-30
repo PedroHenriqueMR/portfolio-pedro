@@ -138,7 +138,3 @@ Acredito no aprendizado contínuo e na utilização da tecnologia para desenvolv
 - **Portfólio:** [Acessar site](https://pedrohenriquemr.github.io/portfolio-pedro/)
 
 ---
-
-<p align="center">
-  Desenvolvido por <strong>Pedro Henrique Martins Ribeiro</strong> 🚀
-</p>
