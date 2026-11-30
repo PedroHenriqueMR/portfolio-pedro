@@ -134,7 +134,7 @@ Acredito no aprendizado contínuo e na utilização da tecnologia para desenvolv
 ## 📫 Contato
 
 - **GitHub:** [PedroHenriqueMR](https://github.com/PedroHenriqueMR)
-- **LinkedIn:** [Pedro Henrique](https://linkedin.com/in/pedro-henrique-4898861b0/)
+- **LinkedIn:** [Pedro Henrique](https://www.linkedin.com/in/pedro-martins-4898861b0/)
 - **Portfólio:** [Acessar site](https://pedrohenriquemr.github.io/portfolio-pedro/)
 
 ---
