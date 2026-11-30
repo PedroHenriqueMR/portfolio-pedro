@@ -1,4 +1,3 @@
-
 /* =====================================
    CONFIGURAÇÕES GERAIS
 ===================================== */
@@ -746,22 +745,6 @@ body.light {
     transform: translateY(-3px);
 }
 
-.inicio-redes {
-    display: flex;
-    gap: 25px;
-}
-
-.inicio-redes a {
-    color: var(--text-secondary);
-    text-decoration: none;
-    font-weight: 500;
-    transition: 0.3s;
-}
-
-.inicio-redes a:hover {
-    color: var(--primary);
-}
-
 /* CARD DE DESTAQUE */
 
 .inicio-destaque {
@@ -831,7 +814,7 @@ body.light {
     font-weight: 600;
 }
 
-/* RESPONSIVIDADE */
+/* RESPONSIVIDADE DA PÁGINA INICIAL */
 
 @media (max-width: 900px) {
     .inicio-container {
@@ -907,7 +890,7 @@ body.light {
     margin-bottom: 12px;
 }
 
-/* Ajuste para celulares */
+/* AJUSTE PARA CELULARES */
 
 @media (max-width: 600px) {
     .tecnologia-logo {
@@ -919,6 +902,7 @@ body.light {
         gap: 14px;
     }
 }
+
 /* ======================================
    STATUS CONCLUÍDO E PUBLICADO
 ====================================== */
@@ -928,4 +912,102 @@ body.light {
     background: rgba(34, 197, 94, 0.15);
     color: #22c55e;
     border: 1px solid rgba(34, 197, 94, 0.35);
+}
+
+/* ======================================
+   ÍCONES SOCIAIS - INÍCIO E CONTATO
+   (somente ícones, sem texto)
+====================================== */
+
+.redes-sociais {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.rede-social {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s ease;
+}
+
+.rede-social img {
+    width: 42px;
+    height: 42px;
+    object-fit: contain;
+    transition: transform 0.3s ease;
+}
+
+.rede-social:hover {
+    transform: translateY(-4px);
+}
+
+.rede-social:hover img {
+    transform: scale(1.12);
+}
+
+.rede-social:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 5px;
+    border-radius: 6px;
+}
+
+/* GitHub: preto no tema claro, branco no tema escuro */
+
+.rede-social img[src*="github"] {
+    filter: invert(1);
+}
+
+body.light .rede-social img[src*="github"] {
+    filter: none;
+}
+
+/* INÍCIO */
+
+.inicio-redes {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+/* CONTATO */
+
+.contato-redes {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin-top: 25px;
+}
+
+.contato-redes .rede-social img {
+    width: 48px;
+    height: 48px;
+}
+
+/* CELULARES */
+
+@media (max-width: 550px) {
+    .inicio-redes,
+    .contato-redes {
+        gap: 20px;
+    }
+
+    .rede-social img {
+        width: 38px;
+        height: 38px;
+    }
+}
+
+/* GitHub na página Tecnologias: preto no tema claro, branco no tema escuro */
+
+.tecnologia-logo[src*="github"] {
+    filter: invert(1);
+}
+
+body.light .tecnologia-logo[src*="github"] {
+    filter: none;
 }

@@ -1,4 +1,3 @@
-
 // ======================================
 // CONFIGURAÇÕES DE IDIOMA
 // ======================================
@@ -47,6 +46,7 @@ const traducoes = {
         vamosConversar: "Vamos conversar!",
         meuLinkedin: "Meu LinkedIn",
         meuGithub: "Meu GitHub",
+        enviarEmail: "Enviar e-mail",
         nome: "Nome",
         email: "E-mail",
         assunto: "Assunto",
@@ -99,6 +99,7 @@ const traducoes = {
         vamosConversar: "Let's talk!",
         meuLinkedin: "My LinkedIn",
         meuGithub: "My GitHub",
+        enviarEmail: "Send email",
         nome: "Name",
         email: "Email",
         assunto: "Subject",
@@ -356,6 +357,19 @@ function carregarInicio() {
 
     secao.querySelector(".destaque-card p").textContent =
         texto("aprendizadoDescricao");
+
+    // Ícones sociais do início: atualiza só o nome acessível, sem apagar o ícone
+    const linksRedes = secao.querySelectorAll(".inicio-redes a");
+
+    const nomesRedes = [
+        texto("meuGithub"),
+        texto("meuLinkedin")
+    ];
+
+    linksRedes.forEach((link, indice) => {
+        link.setAttribute("aria-label", nomesRedes[indice]);
+        link.setAttribute("title", nomesRedes[indice]);
+    });
 }
 
 // ======================================
@@ -607,7 +621,8 @@ function carregarTecnologias() {
                 nome: "Git"
             },
             {
-                imagem: "https://cdn.simpleicons.org/github/FFFFFF",
+                // Preto por padrão; o CSS inverte para branco no tema escuro
+                imagem: "https://cdn.simpleicons.org/github",
                 nome: "GitHub"
             }
         ],
@@ -627,11 +642,11 @@ function carregarTecnologias() {
         ],
 
         "Excel": [
-            { 
+            {
                 imagem: "https://icons.iconarchive.com/icons/simpleicons-team/simple/128/microsoft-excel-icon.png",
-                nome: "Microsoft Excel" }
-            ]
-
+                nome: "Microsoft Excel"
+            }
+        ]
     };
 
     secao.innerHTML = `
@@ -686,11 +701,19 @@ function carregarContato() {
     secao.querySelector(".contato-informacoes h2").textContent =
         texto("vamosConversar");
 
+    // Ícones de contato: atualiza só o nome acessível, sem apagar o ícone
     const links = secao.querySelectorAll(".contato-informacoes a");
 
-    links[0].textContent = dadosPortfolio.pessoal.email;
-    links[1].textContent = texto("meuLinkedin");
-    links[2].textContent = texto("meuGithub");
+    const nomesLinks = [
+        texto("enviarEmail"),
+        texto("meuLinkedin"),
+        texto("meuGithub")
+    ];
+
+    links.forEach((link, indice) => {
+        link.setAttribute("aria-label", nomesLinks[indice]);
+        link.setAttribute("title", nomesLinks[indice]);
+    });
 
     const rotulos = {
         nome: texto("nome"),
